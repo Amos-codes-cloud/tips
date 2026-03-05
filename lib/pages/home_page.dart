@@ -1,21 +1,33 @@
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final ThemeMode? themeMode;
+  final VoidCallback? onToggleTheme;
+
+  const HomePage({
+    super.key,
+    this.themeMode,
+    this.onToggleTheme,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
-        centerTitle: true,
-        elevation: 0,
+        actions: [
+          if (onToggleTheme != null)
+            IconButton(
+              tooltip: themeMode == ThemeMode.light ? 'Switch to Dark' : 'Switch to Light',
+              icon: Icon(
+                themeMode == ThemeMode.light ? Icons.dark_mode : Icons.light_mode,
+              ),
+              onPressed: onToggleTheme,
+            ),
+        ],
       ),
       body: const Center(
-        child: Text(
-          'Welcome to Success Tips ',
-          style: TextStyle(fontSize: 18),
-        ),
+        child: Text('Welcome to Success Tips'),
       ),
     );
   }
